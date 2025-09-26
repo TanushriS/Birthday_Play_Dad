@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Very Special Day!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+
+        <div id="page-password" class="page active">
+            <h2>Today we honor and celebrate you, Dad!!</h2>
+            <h2>Psst... what's the secret word?</h2>
+            <input type="password" id="password-input" placeholder="Enter password">
+            <button id="password-btn">Enter</button>
+        </div>
+
+        <div id="page-ready" class="page">
+            <h1>Are you ready for your celebration?</h1>
+            <button id="ready-btn">Yes, I am!</button>
+        </div>
+
+        <div id="page-music" class="page">
+            <h2>Every celebration needs a theme song!</h2>
+            <button id="music-btn">Start the Music</button>
+        </div>
+
+        <div id="page-darkness" class="page">
+            <div id="light-switch"></div>
+            <div class="content">
+                <h2>OMG! Light Chali Gayi... it's too dark!</h2>
+                <h2>Light ka button dundooo..</h2>
+                <p>Try to find the light switch!</p> </div>
+        </div>
+
+        <div id="page-countdown" class="page">
+            <h1 id="countdown-text">Get Ready...</h1>
+        </div>
+
+        <div id="page-ask-wish" class="page">
+            <h2>Wait! Have you made a wish?</h2>
+            <div class="button-group">
+                <button id="wish-yes-btn">Yes, I did!</button>
+                <button id="wish-no-btn">No, not yet!</button>
+            </div>
+        </div>
+
+        <div id="page-make-wish" class="page">
+            <h2>Close your eyes and make a big wish...</h2>
+            <button id="wish-made-btn">Okay, I'm done!</button>
+        </div>
+
+        <div id="page-candle" class="page">
+            <h2>Make your wish... and blow out the candle!</h2>
+            <div class="candle-container">
+                <img src="candles.avif" alt="Birthday Candle" class="candle-img">
+                <div id="flame" class="flame-animation"></div>
+                <div id="smoke" class="smoke-animation"></div>
+            </div>
+            <p id="mic-status">Waiting for you to blow...</p>
+        <button id="mic-fallback-btn" class="hidden">Or just click here to blow it out!</button>
+</div>
+
+        <div id="page-final" class="page">
+            <canvas id="confetti-canvas"></canvas>
+            <div class="final-message-container">
+                <h1 id="final-message"></h1>
+                <p class="wish-from">~ From Your Betiiis...
+                    <br>Tanushri & Charvi
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <audio id="birthdayAudio" src="birthday_song.mp3" loop></audio>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+/* --- Basic Setup & Theme --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdf6e3; /* A warm, light cream background */
+    color: #333;
+    transition: background-color 0.5s ease;
+}
+
+body.dark-mode {
+    background-color: #1a1a1a;
+}
+
+.main-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Page Styling --- */
+.page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease-in-out, visibility 0.7s;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- Element Styling --- */
+h1 {
+    font-size: 2.5em;
+    color: #e53935; /* A vibrant red */
+}
+
+h2 {
+    font-size: 1.8em;
+    color: #1e88e5; /* A bright blue */
+    max-width: 600px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(45deg, #fbc531, #f9a825); /* Sunny yellow */
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.button-group button {
+    margin: 0 10px;
+}
+
+#password-input {
+    padding: 12px;
+    font-size: 1.1em;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: center;
+    width: 250px;
+}
+
+/* --- Specific Page Styles --- */
+
+/* Page 4: Darkness */
+#page-darkness h2, #page-darkness button {
+    position: relative;
+    z-index: 2;
+}
+
+#page-darkness h2 {
+    color: #fff;
+}
+
+/* Page 5: Countdown */
+#countdown-text {
+    font-size: 10em;
+    font-weight: 700;
+    color: #43a047; /* Festive green */
+}
+
+/* Page 8: Candle */
+.candle-img {
+    width: 150px;
+    height: auto;
+    margin-top: 20px;
+}
+
+/* Page 9/10: Final Reveal */
+#confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+}
+
+.final-message-container {
+    max-width: 800px;
+}
+
+#final-message {
+    font-size: 3em;
+    color: #d81b60; /* Deep pink */
+    text-shadow: 0 0 10px rgba(216, 27, 96, 0.2);
+    min-height: 150px;
+}
+
+.wish-from {
+    margin-top: 30px;
+    font-size: 1.5em;
+    color: #5e35b1; /* Deep purple */
+    opacity: 0;
+    animation: fadeIn 2s ease 2s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- Candle Animation Styles --- */
+.candle-container {
+    position: relative;
+}
+
+#flame {
+    position: absolute;
+    top: -15px; /* Adjust this to fit your candle image */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 40px;
+    background-color: #ffc107;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 15px #ffc107, 0 0 25px #ff9800;
+    transition: all 0.2s ease;
+}
+
+.flame-animation {
+    animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% { transform: translateX(-50%) scaleY(1); }
+    50% { transform: translateX(-51%) scaleY(1.05); }
+}
+
+#smoke {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 30px;
+    background: #888;
+    opacity: 0;
+    border-radius: 50%;
+    filter: blur(5px);
+}
+
+#p.mic-status {
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 15px;
+}
+
+#light-switch {
+    position: absolute;
+    top: 40%;
+    right: 15%;
+    width: 50px;
+    height: 80px;
+    cursor: pointer;
+    z-index: 10;
+     /* border: 1px solid white;  Uncomment this to see the switch location for testing */ 
+}
+#page-darkness p {
+    color: #eee;
+}
+#page-final {
+    justify-content: flex-start; /* Aligns the message to the top */
+    overflow-y: auto;          /* Enables vertical scrolling if needed */
+    padding-top: 5rem;           /* Adds some comfortable spacing at the top */
+
+}
+
